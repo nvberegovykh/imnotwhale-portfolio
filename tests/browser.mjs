@@ -40,6 +40,8 @@ try {
   const project = page.locator('.project-open').first();
   await project.click();
   assert.equal(await page.locator('.project-dialog').evaluate(el => el.open), true, 'Project detail dialog opens');
+  assert.equal(await page.locator('#dialogImage').isVisible(), true, 'Project detail shows its matching source image');
+  assert.ok((await page.locator('#dialogImage').getAttribute('src')).includes('sochi-villas-render.jpg'), 'Project detail image matches Sochi card');
   await page.locator('.dialog-close').click();
   await page.locator('.device[data-device="venue"]').click();
   assert.match(await page.locator('#mockStatus').textContent(), /VENUE DISPLAY/);
@@ -93,6 +95,31 @@ try {
   const tabletOverflow = await tablet.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(tabletOverflow <= 1, `Tablet horizontal overflow: ${tabletOverflow}px`);
 
+  for (const width of [320, 360, 390, 520, 760, 820, 980, 1024, 1280, 1440]) {
+    const probe = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    await probe.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    const diagnostics = await probe.evaluate(() => {
+      const offenders = [...document.querySelectorAll('body *')].map(el => {
+        const rect = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        let ancestor = el.parentElement, clipped = false;
+        while (ancestor && ancestor !== document.body) {
+          const overflow = getComputedStyle(ancestor).overflowX;
+          if (['hidden','clip','auto','scroll'].includes(overflow)) { clipped = true; break; }
+          ancestor = ancestor.parentElement;
+        }
+        return { tag: el.tagName.toLowerCase(), id: el.id || '', className: typeof el.className === 'string' ? el.className.split(' ').slice(0,2).join('.') : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), position: style.position, clipped };
+      }).filter(item => item.width && (item.left < -1 || item.right > innerWidth + 1) && item.position !== 'fixed' && !item.clipped);
+      return { scrollWidth: document.documentElement.scrollWidth, clientWidth: innerWidth, offenders: offenders.slice(0,12) };
+    });
+    assert.ok(diagnostics.scrollWidth <= width + 1, `Horizontal overflow at ${width}px: ${JSON.stringify(diagnostics)}`);
+    assert.equal(diagnostics.offenders.length, 0, `Visible elements exceed viewport at ${width}px: ${JSON.stringify(diagnostics.offenders)}`);
+    if (width <= 1020) assert.equal(await probe.locator('.menu-button').isVisible(), true, `Compact navigation is visible at ${width}px`);
+    if (width > 1020) assert.equal(await probe.locator('.nav-links').isVisible(), true, `Full navigation is visible at ${width}px`);
+    await probe.close();
+  }
+  assert.equal(await page.locator('.section-rail a').count(), 9, 'Section rail has nine destinations');
+  assert.equal(await page.locator('.section-rail a[aria-current="location"]').count(), 1, 'Section rail exposes one active section');
   assert.deepEqual(errors, [], 'No uncaught browser JavaScript errors');
   console.log('Browser QA passed: desktop, tablet, mobile, avatar bounds, four-image Radio Club gallery, navigation, dialogs, calculator, and player.');
 } finally {
