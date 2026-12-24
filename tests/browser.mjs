@@ -72,6 +72,11 @@ try {
 
   const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(mobileOverflow <= 1, `Mobile horizontal overflow: ${mobileOverflow}px`);
+  await mobile.locator('.archive-filter-btn[data-archive-filter="event"]').click();
+  assert.equal(await mobile.locator('.archive-image:not([hidden])').count(), 1, 'Festival/event archive filter isolates the event image');
+  assert.equal(await mobile.locator('.archive-image[hidden]').count(), 25, 'Other archive images are hidden while event filter is active');
+  await mobile.locator('.archive-filter-btn[data-archive-filter="all"]').click();
+  assert.equal(await mobile.locator('.archive-image:not([hidden])').count(), 26, 'All archive images return after clearing the filter');
   const galleryVisibility = await mobile.locator('.radio-gallery figure').evaluateAll(figures => figures.map(el => getComputedStyle(el).display !== 'none'));
   assert.equal(galleryVisibility.length, 4, 'All four Radio Club reference images are present');
   assert.ok(galleryVisibility.every(Boolean), 'All Radio Club images remain visible on mobile');
