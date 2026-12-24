@@ -797,8 +797,8 @@ right: 0;
 height: 2px;
 z-index: 31;
 background: #ffffff0c}
-.screen-section{transition:opacity .7s ease,transform .7s ease}
-.section-fade-ready .screen-section:not(.is-current){opacity:.88;transform:translateY(8px)}
+.screen-section{transition:transform .7s ease}
+.section-fade-ready .screen-section:not(.is-current){opacity:1;transform:none}
 .screen-section.is-current{opacity:1;transform:none}
 .digital-projects{background: #151514;
 padding-top: 105px;
@@ -832,8 +832,8 @@ min-width: 0}
 .section-label span:last-child{max-width:48%;text-align:right}
 .section-rail{display:none}
 .chapter-progress{top:64px}
-.screen-section{transition:opacity .5s ease,transform .5s ease}
-.section-fade-ready .screen-section:not(.is-current){opacity:.94;transform:translateY(5px)}
+.screen-section{transition:transform .5s ease}
+.section-fade-ready .screen-section:not(.is-current){opacity:1;transform:none}
 .intro-grid,.credentials-head,.work-head,.study-archive,.research-heading,.digital-head,.notes-grid,.liber-heading,.proposal-body,.radio-head{min-width:0}
 .release,.release-info,.release-cover{min-width:0}
 .release-info p,.study p,.research-card p,.digital-card p{overflow-wrap:anywhere}
