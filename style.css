@@ -892,3 +892,45 @@ max-width: calc(100vw - 20px)}
 .project-dialog{width:calc(100vw - 20px);max-height:86vh;padding:34px 18px 22px}
 .dialog-image{max-height:34vh}
 }
+
+/* Final responsive safety pass: content must never depend on scroll JS to exist. */
+.reveal,
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+html,body{
+  max-width:100%;
+  overflow-x:clip;
+}
+img,svg,video,iframe{
+  max-width:100%;
+}
+.section,
+.section *{
+  min-width:0;
+}
+@media(max-width:760px){
+  .section h2{font-size:clamp(2.8rem,12vw,4.6rem)}
+  .hero h1{font-size:clamp(2.65rem,11vw,4.4rem)}
+  .section{padding-left:6vw;padding-right:6vw}
+  .credentials,.radio-club{padding-top:72px;padding-bottom:76px}
+  .project-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .research-grid{grid-template-columns:1fr}
+  .design-references{grid-template-columns:1fr}
+  .service-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .section h2{font-size:clamp(2.45rem,11.5vw,3.25rem)}
+  .hero h1{font-size:clamp(2.35rem,10.8vw,3.1rem)}
+  .section{padding-left:5vw;padding-right:5vw}
+  .project-grid,.product-grid,.stack-grid{grid-template-columns:1fr}
+  .project-open img,.abstract-art{height:210px}
+  .archive-images{grid-template-columns:1fr}
+  .filter-set{gap:5px}
+  .filter,.device{padding:0 10px;font-size:8px}
+  .player{flex-wrap:wrap}
+  .queue{max-width:none}
+  footer{flex-wrap:wrap}
+}
