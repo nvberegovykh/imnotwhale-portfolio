@@ -750,7 +750,7 @@ line-height: 1.65;
 isolation: isolate}
 main,.section,.section>*,.intro-grid,.credentials-head,.credential-grid,.work-head,.study-archive,.research-heading,.research-grid,.digital-head,.digital-grid,.notes-grid,.liber-heading,.proposal-body,.radio-head,.radio-board,.contact-card,.contact-links{min-width:0}
 img,svg,video,iframe{max-inline-size:100%}
-p,h1,h2,h3,h4,small,a,button{overflow-wrap:anywhere}
+.project-meta b,.contact-card b,.digital-card p,.research-card p,.release-info p,.study p{overflow-wrap:anywhere}
 .section-label{display: flex;
 justify-content: space-between;
 border-bottom: 1px solid var(--line);
