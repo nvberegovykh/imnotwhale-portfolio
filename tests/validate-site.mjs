@@ -62,7 +62,12 @@ assert.equal(researchCards, 14, 'Research index should preserve the fourteen doc
 assert.match(html, /github\.com\/nvberegovykh\/research-liber/, 'Research.LIBER must point to its own repository');
 assert.match(html, /Persistent Spacetime/, 'Persistent Spacetime research entry must be present');
 assert.equal([...html.matchAll(/class="radio-gallery"[\s\S]*?<figure>/g)].length, 1, 'Radio Club gallery must exist');
-assert.equal([...html.matchAll(/assets\/projects\/radio-[^"']+\.(?:jpg|png)/g)].length, 3, 'Radio Club must retain three atmosphere references');
+assert.equal([...html.matchAll(/assets\/projects\/radio-[^"']+\.(?:jpg|png)/g)].length, 4, 'Radio Club must contain four atmosphere references');
+assert.equal([...html.matchAll(/class="digital-card(?: digital-feature)?"/g)].length, 12, 'Digital project index should contain twelve documented projects');
+assert.match(html, /github\.com\/nvberegovykh\/nyc-bike-parking/, 'NYC Bike Parking source repository must be linked');
+assert.match(html, /id="digital-projects"/, 'Digital projects section must exist');
+assert.match(css, /radio-gallery figure:not\(:first-child\)\{display:block\}/, 'All Radio Club images must remain visible');
+assert.match(css, /avatar-sticker\{position:absolute;z-index:2/, 'Avatar must be positioned independently of hero copy');
 
 const archiveGroups = [...html.matchAll(/data-archive-group="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(archiveGroups.length, 26, 'The public image archive should contain 26 source images');
