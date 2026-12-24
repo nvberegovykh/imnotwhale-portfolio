@@ -31,6 +31,7 @@ const trackedSections=[
   {id:'notes',label:'FIELD NOTES',element:document.querySelector('#notes')},
   {id:'liber',label:'LIBER',element:document.querySelector('#liber')},
   {id:'radio-club',label:'RADIO CLUB',element:document.querySelector('#radio-club')},
+  {id:'social-feeds',label:'SOCIAL FEEDS',element:document.querySelector('#social-feeds')},
   {id:'contact',label:'CONTACT',element:document.querySelector('#contact')}
 ].filter(item=>item.element);
 const progress=document.querySelector('#chapterProgress');
