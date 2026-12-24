@@ -937,3 +937,60 @@ img,svg,video,iframe{
   .queue{max-width:none}
   footer{flex-wrap:wrap}
 }
+
+
+/* HERO IMAGE INTEGRITY — preserve the complete background and portrait. */
+.hero{
+  height:auto;
+  min-height:clamp(700px,92svh,960px);
+  padding-top:clamp(112px,14vh,160px);
+  padding-bottom:clamp(110px,13vh,150px);
+  overflow:hidden;
+}
+.hero-image{
+  background-image:
+    linear-gradient(90deg,rgba(17,17,16,.18),rgba(17,17,16,.04)),
+    url('./assets/night-collage.png');
+  background-color:#141414;
+  background-size:contain;
+  background-position:center center;
+  background-repeat:no-repeat;
+  opacity:.82;
+}
+.avatar-sticker{
+  top:auto!important;
+  bottom:clamp(72px,11%,120px)!important;
+  right:clamp(22px,7vw,110px)!important;
+  left:auto!important;
+  width:clamp(170px,23vw,310px)!important;
+  height:auto!important;
+  max-width:34%!important;
+  max-height: min(62%,520px)!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  clip-path:none!important;
+}
+@media(max-width:760px){
+  .hero{
+    min-height:780px;
+    padding-top:112px;
+    padding-bottom:120px;
+  }
+  .hero-image{
+    background-size:100% auto;
+    background-position:center top;
+  }
+  .avatar-sticker{
+    top:auto!important;
+    bottom:clamp(88px,12%,118px)!important;
+    right:6vw!important;
+    width:clamp(126px,34vw,174px)!important;
+    max-width:40%!important;
+    max-height:32%!important;
+    object-fit:contain!important;
+  }
+}
+@media(max-width:380px){
+  .hero{min-height:740px}
+  .avatar-sticker{width:clamp(116px,34vw,136px)!important;right:5vw!important}
+}
