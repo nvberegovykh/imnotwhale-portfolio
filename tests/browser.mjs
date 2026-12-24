@@ -43,6 +43,19 @@ try {
   assert.equal(await page.locator('#dialogImage').isVisible(), true, 'Project detail shows its matching source image');
   assert.ok((await page.locator('#dialogImage').getAttribute('src')).includes('sochi-villas-render.jpg'), 'Project detail image matches Sochi card');
   await page.locator('.dialog-close').click();
+  for (const card of await page.locator('.project-open').all()) {
+    const thumbnail = card.locator('img');
+    const expectedSource = await thumbnail.count() ? await thumbnail.getAttribute('src') : null;
+    await card.click();
+    assert.equal(await page.locator('.project-dialog').evaluate(el => el.open), true, 'Every project field note opens');
+    if (expectedSource) {
+      assert.equal(await page.locator('#dialogImage').isVisible(), true, 'Image-backed project shows its image');
+      assert.ok((await page.locator('#dialogImage').getAttribute('src')).endsWith(expectedSource), 'Project dialog image matches its own card');
+    } else {
+      assert.equal(await page.locator('#dialogImage').isVisible(), false, 'Concept-only project does not inherit another project image');
+    }
+    await page.locator('.dialog-close').click();
+  }
   await page.locator('.device[data-device="venue"]').click();
   assert.match(await page.locator('#mockStatus').textContent(), /VENUE DISPLAY/);
   await page.locator('.queue-toggle').click();
