@@ -22,9 +22,61 @@ document.querySelectorAll('.filter').forEach(button=>button.addEventListener('cl
 const deviceCopy={studio:['STUDIO NODE · 04','TODAY / STUDIO','Everything in its place.'],venue:['VENUE DISPLAY · 02','TONIGHT / FRONT ROOM','A room with a pulse.'],workshop:['WORKSHOP TABLE · 08','SESSION / OPEN LAB','Make the rough thing real.']};
 document.querySelectorAll('.device').forEach(button=>button.addEventListener('click',()=>{const copy=deviceCopy[button.dataset.device],status=document.querySelector('#mockStatus'),eyebrow=document.querySelector('#mockEyebrow'),headline=document.querySelector('#mockHeadline'),mockUi=document.querySelector('#mockUi');if(!copy||!status||!eyebrow||!headline||!mockUi)return;document.querySelectorAll('.device').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});button.classList.add('active');button.setAttribute('aria-pressed','true');const [nextStatus,nextEyebrow,nextHeadline]=copy;status.textContent=nextStatus;eyebrow.textContent=nextEyebrow;headline.textContent=nextHeadline;mockUi.style.transform=`rotate(${button.dataset.device==='venue'?'1':'-1.3'}deg)`}));
 const range=document.querySelector('#accountsRange');range?.addEventListener('input',()=>{const n=Number(range.value),rev=n*99,pool=rev*.3,margin=rev*.7,value=document.querySelector('#accountsValue'),revenue=document.querySelector('#poolRevenue'),cost=document.querySelector('#poolCost'),remainder=document.querySelector('#poolMargin');if(value)value.textContent=n;if(revenue)revenue.textContent='$'+rev.toLocaleString();if(cost)cost.textContent='$'+pool.toLocaleString(undefined,{maximumFractionDigits:2});if(remainder)remainder.textContent='$'+margin.toLocaleString(undefined,{maximumFractionDigits:2})});
-const sections=[...document.querySelectorAll('main>section')];const progress=document.querySelector('#chapterProgress');const current=document.querySelector('#chapterCurrent');
-function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight; if(progress)progress.style.width=`${max>0?scrollY/max*100:0}%`;let index=0;sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<innerHeight*.45)index=i});if(current)current.textContent=String(Math.min(index+1,8)).padStart(2,'0')}
-window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+const trackedSections=[
+  {id:'top',label:'INTRO',element:document.querySelector('.hero')},
+  {id:'opening',label:'OPENING NOTE',element:document.querySelector('#opening')},
+  {id:'biography',label:'BIOGRAPHY',element:document.querySelector('#biography')},
+  {id:'work',label:'SELECTED WORK',element:document.querySelector('#work')},
+  {id:'digital-projects',label:'DIGITAL PROJECTS',element:document.querySelector('#digital-projects')},
+  {id:'notes',label:'FIELD NOTES',element:document.querySelector('#notes')},
+  {id:'liber',label:'LIBER',element:document.querySelector('#liber')},
+  {id:'radio-club',label:'RADIO CLUB',element:document.querySelector('#radio-club')},
+  {id:'contact',label:'CONTACT',element:document.querySelector('#contact')}
+].filter(item=>item.element);
+const progress=document.querySelector('#chapterProgress');
+const current=document.querySelector('#chapterCurrent');
+const sectionNow=document.querySelector('#sectionNow');
+const railLinks=[...document.querySelectorAll('.section-rail a')];
+let activeSection=-1;
+function setActiveSection(index){
+  if(index<0||index>=trackedSections.length||index===activeSection)return;
+  activeSection=index;
+  trackedSections.forEach((item,i)=>item.element.classList.toggle('is-current',i===index));
+  railLinks.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+  const number=String(index).padStart(2,'0');
+  if(current)current.textContent=number;
+  if(sectionNow)sectionNow.textContent=number+' / '+String(trackedSections.length-1).padStart(2,'0')+' · '+trackedSections[index].label;
+}
+function updatePageProgress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  if(progress)progress.style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';
+  const marker=innerHeight*.42;
+  let nearest=0,best=Infinity;
+  trackedSections.forEach((item,i)=>{
+    const rect=item.element.getBoundingClientRect();
+    const distance=marker<rect.top?rect.top-marker:marker>rect.bottom?marker-rect.bottom:0;
+    if(distance<best){best=distance;nearest=i}
+  });
+  setActiveSection(nearest);
+}
+trackedSections.forEach(item=>item.element.classList.add('screen-section'));
+if('IntersectionObserver'in window){
+  const sectionObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting);
+    if(visible.length){
+      const marker=innerHeight*.42;
+      visible.sort((a,b)=>Math.abs((a.boundingClientRect.top+a.boundingClientRect.bottom)/2-marker)-Math.abs((b.boundingClientRect.top+b.boundingClientRect.bottom)/2-marker));
+      const index=trackedSections.findIndex(item=>item.element===visible[0].target);
+      setActiveSection(index);
+    }
+  },{rootMargin:'-18% 0px -42% 0px',threshold:[0,.08,.2,.4]});
+  trackedSections.forEach(item=>sectionObserver.observe(item.element));
+}
+document.body.classList.add('section-fade-ready');
+window.addEventListener('scroll',updatePageProgress,{passive:true});
+window.addEventListener('resize',updatePageProgress,{passive:true});
+railLinks.forEach((link,index)=>link.addEventListener('click',()=>setActiveSection(index)));
+updatePageProgress();
 
 const queueToggle=document.querySelector('.queue-toggle');const queuePanel=document.querySelector('#queuePanel');const queueIcon=queueToggle?.querySelector('span');if(queueToggle&&queuePanel)queueToggle.addEventListener('click',()=>{const open=queuePanel.hidden;queuePanel.hidden=!open;queueToggle.setAttribute('aria-expanded',String(open));if(queueIcon)queueIcon.textContent=open?'−':'＋'});
 
