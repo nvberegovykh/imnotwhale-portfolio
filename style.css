@@ -1025,3 +1025,86 @@ img,svg,video,iframe{
 .social-note{margin-top:14px;color:#858075;font:9px/1.6 var(--mono)}
 @media(max-width:760px){.idea-links{grid-template-columns:repeat(2,minmax(0,1fr))}.social-heading{display:block}.social-heading>p{margin-top:16px}.social-grid{grid-template-columns:1fr}.social-card iframe{height:520px}}
 @media(max-width:420px){.idea-links{grid-template-columns:1fr}.social-card-head{align-items:flex-start;flex-direction:column}}
+
+
+/* FINAL HERO + PERSISTENT NAV FIX
+   Keep the navigation in view and preserve the complete source artwork at every width. */
+.topbar{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  inset:0 0 auto!important;
+  z-index:40!important;
+  background:rgba(17,17,16,.88);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.hero{
+  overflow:visible!important;
+  min-height:max(760px,100svh);
+  padding-top:clamp(130px,16vh,180px);
+  padding-bottom:clamp(130px,15vh,170px);
+}
+.hero-image{
+  inset:0!important;
+  background-image:url('./assets/night-collage.png')!important;
+  background-color:#141414!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:contain!important;
+  opacity:.82;
+}
+.avatar-sticker{
+  position:absolute!important;
+  top:auto!important;
+  left:auto!important;
+  right:clamp(22px,7vw,110px)!important;
+  bottom:clamp(34px,7vh,90px)!important;
+  width:clamp(170px,23vw,310px)!important;
+  height:auto!important;
+  max-width:34vw!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  z-index:4!important;
+}
+@media(max-width:1020px){
+  .topbar{height:70px!important}
+  .menu-button{display:block!important}
+  .nav-links{
+    top:70px!important;
+    max-height:calc(100svh - 80px)!important;
+    overflow-y:auto!important;
+    z-index:41!important;
+  }
+  .nav-links.open{display:flex!important}
+  .hero{min-height:820px;padding-top:132px;padding-bottom:150px}
+  .hero-image{background-size:contain!important;background-position:center center!important}
+  .avatar-sticker{
+    right:6vw!important;
+    bottom:clamp(34px,7vh,70px)!important;
+    width:clamp(130px,30vw,210px)!important;
+    max-width:38vw!important;
+    max-height:none!important;
+  }
+}
+@media(max-width:760px){
+  .topbar{height:64px!important}
+  .nav-links{top:64px!important;width:100%!important;max-width:none!important}
+  .hero{min-height:820px;padding-top:118px;padding-bottom:155px}
+  .hero-image{background-size:contain!important;background-position:center center!important}
+  .avatar-sticker{
+    right:5vw!important;
+    bottom:clamp(34px,6vh,62px)!important;
+    width:clamp(118px,34vw,170px)!important;
+    max-width:40vw!important;
+    max-height:none!important;
+  }
+}
+@media(max-width:380px){
+  .hero{min-height:780px}
+  .avatar-sticker{width:clamp(112px,34vw,132px)!important}
+}
