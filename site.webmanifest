@@ -1,0 +1,10 @@
+{
+  "name": "Nikita Beregovykh — imnotwhale",
+  "short_name": "imnotwhale",
+  "description": "Artist portfolio, LIBER Creative studies, and partnership concepts.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111110",
+  "theme_color": "#111110",
+  "icons": [{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
