@@ -62,7 +62,7 @@ assert.equal(researchCards, 14, 'Research index should preserve the fourteen doc
 assert.match(html, /github\.com\/nvberegovykh\/research-liber/, 'Research.LIBER must point to its own repository');
 assert.match(html, /Persistent Spacetime/, 'Persistent Spacetime research entry must be present');
 assert.equal([...html.matchAll(/class="radio-gallery"[\s\S]*?<figure>/g)].length, 1, 'Radio Club gallery must exist');
-assert.equal([...html.matchAll(/assets\/projects\/radio-[^"']+\.(?:jpg|png)/g)].length, 4, 'Radio Club must contain four atmosphere references');
+assert.equal([...html.matchAll(/assets\/projects\/radio-[^"']+\.(?:jpg|png)/g)].length, 3, 'Radio Club must contain three curated atmosphere references');
 assert.equal([...html.matchAll(/class="digital-card(?: digital-feature)?"/g)].length, 16, 'Digital project index should contain sixteen documented projects');
 assert.match(html, /github\.com\/nvberegovykh\/nyc-bike-parking/, 'NYC Bike Parking source repository must be linked');
 assert.match(html, /id="digital-projects"/, 'Digital projects section must exist');
