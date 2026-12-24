@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+const css = readFileSync(resolve(root, 'style.css'), 'utf8');
+const js = readFileSync(resolve(root, 'script.js'), 'utf8');
+
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+assert.equal(new Set(ids).size, ids.length, 'HTML ids must be unique');
+
+for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+  assert.ok(ids.includes(target), `Broken in-page link: #${target}`);
+}
+
+const localReferences = [
+  ...[...html.matchAll(/(?:src|href|data-full)=["']([^"']+)["']/g)].map((match) => match[1]),
+  ...[...css.matchAll(/url\\((?:['"])?([^'")]+)(?:['"])?\\)/g)].map((match) => match[1]),
+];
+for (const reference of localReferences) {
+  if (/^(?:https?:|mailto:|tel:|data:|#|\\/\\/)/i.test(reference)) continue;
+  const path = reference.split(/[?#]/, 1)[0].replace(/^\\.\\//, '');
+  assert.ok(existsSync(resolve(root, path)), `Missing local asset: ${reference}`);
+}
+
+const projectData = js.slice(js.indexOf('const projectData={'), js.indexOf('const dialog='));
+assert.ok(projectData.length > 0, 'Project detail data must exist');
+const projectKeys = [...projectData.matchAll(/^\\s*(\\w+):\\{/gm)].map((match) => match[1]);
+const projectButtons = [...html.matchAll(/data-project="([^"]+)"/g)].map((match) => match[1]);
+for (const project of projectButtons) {
+  assert.ok(projectKeys.includes(project), `Missing project detail entry: ${project}`);
+}
+
+const archiveGroups = [...html.matchAll(/data-archive-group="([^"]+)"/g)].map((match) => match[1]);
+assert.equal(archiveGroups.length, 26, 'The public image archive should contain 26 source images');
+const archiveFilters = [...html.matchAll(/data-archive-filter="([^"]+)"/g)].map((match) => match[1]);
+for (const group of new Set(archiveGroups)) {
+  assert.ok(archiveFilters.includes(group), `Missing archive filter for group: ${group}`);
+}
+
+for (const requiredId of ['year', 'projectGrid', 'queuePanel', 'appFrame', 'image-archive']) {
+  assert.ok(ids.includes(requiredId), `Missing required page element: #${requiredId}`);
+}
+
+console.log('Portfolio QA passed: unique IDs, internal links, local assets, project details, and image archive.');
