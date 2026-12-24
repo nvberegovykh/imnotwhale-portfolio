@@ -40,6 +40,8 @@ try {
   const project = page.locator('.project-open').first();
   await project.click();
   assert.equal(await page.locator('.project-dialog').evaluate(el => el.open), true, 'Project detail dialog opens');
+  assert.equal(await page.locator('#dialogImage').isVisible(), true, 'Project detail shows its matching source image');
+  assert.ok((await page.locator('#dialogImage').getAttribute('src')).includes('sochi-villas-render.jpg'), 'Project detail image matches Sochi card');
   await page.locator('.dialog-close').click();
   await page.locator('.device[data-device="venue"]').click();
   assert.match(await page.locator('#mockStatus').textContent(), /VENUE DISPLAY/);
