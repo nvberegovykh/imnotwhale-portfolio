@@ -22,9 +22,9 @@ The website includes original project imagery extracted from the artist-owned `A
 
 The Luxor Lounge entry is based on Nikita's statement that he consulted and made sculptures with LIBER Creative colleague Evgenii Borschov. Public listings do not verify this collaboration, so confirm role, dates, and rights before promoting a client case study. The live app shelf links to public LIBER web studies.
 
-## Notes before publication
+## Editorial notes
 
-- Replace page snapshots with original approved project images when available, and add credits/collaborator roles.
+- Expand the case studies with additional approved project photography, motion, and app screenshots as they are cleared.
 - Confirm public use of the aliases Walker Tag and Niki Berg.
 - Confirm Luxor Lounge role and image permissions with Evgenii.
 - Confirm that Radio Club is only a concept and does not imply venue or partner commitments.
@@ -41,4 +41,6 @@ The Luxor Lounge entry is based on Nikita's statement that he consulted and made
 
 ## GitHub Pages
 
-The repository includes a GitHub Actions Pages workflow. After creating the remote repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**; pushes to `main` will deploy the static site.
+Live site: https://nvberegovykh.github.io/imnotwhale-portfolio/
+
+The repository deploys from its GitHub Actions Pages workflow when commits reach `main`.
