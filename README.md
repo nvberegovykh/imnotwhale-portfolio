@@ -8,8 +8,12 @@ Responsive artist archive, LIBER Creative product showcase, and Radio Club conce
 - Project notes and a 26-image archive extracted from Nikita’s 14-page architecture portfolio, filterable by project and expandable in a lightbox.
 - LIBER OS service mockup with studio, venue, and workshop modes; live public app previews; and a 30% shared GCP + LIBER pool calculator.
 - Eleven deployed LIBER app paths sourced from the public LIBER-Creative repository: REVEX Companion / WallT, Project Manager, Project Tracker, Gallery Control, Media Enhancer, File Converter, Downloads Manager, Secure Chat, Specifications, and Advanced Calculator. Each has preview, deployed URL, and source links.
-- Radio Club has three atmosphere-study images, artist/community formats, people links, pilot checklist, and first-night run of show. The imagery is conceptual and does not imply a confirmed venue.
+- Radio Club has four atmosphere-study images, artist/community formats, people links, pilot checklist, and first-night run of show. The added interior board is generated concept imagery; none of the images imply a confirmed venue.
 - Release navigator links to the original SoundCloud and store pages; it does not auto-play recordings.
+
+## Digital projects
+
+The digital index links 16 public projects and repositories, including the NYC Bike Parking mobile map, Atlantist, Wal.K Studio, FORM / FIELD, ENERGY / FIELD, Magenta Studio, LIBER Monitor, Wal.P, the Meruzhan Mkheyan artist website, EnergyPlus Review Packager, OSM Geometry Compiler, Universal Negotiation Protocol, Persistent Spacetime, 2-Node Neural Pulse, PI Creation Tool, and Observer’s Notes. Entries distinguish deployed websites, public app repositories, prototypes, research drafts, and product concepts. Private repositories are excluded; the NYC Bike Parking entry links to its source repository and describes its NYC DOT data source without claiming rack availability.
 
 ## Work and research trail
 
