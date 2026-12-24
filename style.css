@@ -164,3 +164,49 @@
   .ticker span,.wall-track{animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Portfolio review pass: stable hero portrait, complete mobile gallery, and digital work index. */
+.hero{isolation:isolate}
+.hero-image{background-size:cover;background-position:center 48%}
+.hero-content{position:relative;z-index:3;width:100%}
+.avatar-sticker{position:absolute;z-index:2;right:clamp(22px,7vw,110px);bottom:13%;width:clamp(150px,22vw,290px);height:auto;max-height:42%;object-fit:contain;object-position:center bottom;opacity:.96;transform:rotate(2deg);filter:drop-shadow(0 18px 28px #0009);pointer-events:none}
+.digital-projects{background:#151514;padding-top:105px;padding-bottom:115px}
+.digital-head{display:grid;grid-template-columns:1fr .7fr;gap:8vw;align-items:end;margin:64px 0 38px}
+.digital-head h2{font:clamp(3rem,6vw,6.4rem)/.96 var(--serif);letter-spacing:-.05em;margin:0}
+.digital-head h2 em{color:#b65342}
+.digital-head p{max-width:440px;color:#b0aaa0;font-size:13px;line-height:1.75}
+.digital-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.digital-card{min-width:0;min-height:245px;display:flex;flex-direction:column;align-items:flex-start;padding:19px;border:1px solid #49453f;background:linear-gradient(145deg,#1c1c1a,#151514)}
+.digital-card.digital-feature{background:linear-gradient(135deg,#27211e,#171615);border-color:#91604e}
+.digital-card>small{font:8px var(--mono);letter-spacing:.11em;color:#dc806b}
+.digital-card h3{font:clamp(1.35rem,2vw,1.8rem)/1.05 var(--serif);font-weight:500;margin:13px 0 9px;color:#eee6d9}
+.digital-card p{font-size:11px;line-height:1.65;color:#aaa49a;margin:0 0 17px;max-width:54ch}
+.digital-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px}
+.digital-links a{font:8px var(--mono);letter-spacing:.06em;color:#e8a08b;border-bottom:1px solid #6a4a40;padding-bottom:4px}
+.digital-links a:hover{color:#fff}
+.project-status{display:block;margin-top:13px;color:#89837a;font:7px var(--mono);letter-spacing:.09em}
+.digital-footnote{margin:25px 0 0;color:#888278;font:9px/1.7 var(--mono);max-width:90ch}
+.radio-gallery figure:not(:first-child){display:block}
+@media(max-width:760px){
+  .hero-image{background-size:cover;background-position:58% center}
+  .avatar-sticker{width:clamp(112px,34vw,152px);right:6vw;bottom:16%;max-height:30svh;opacity:.95;transform:rotate(1deg)}
+  .hero .thesis{max-width:calc(100% - 95px);font-size:clamp(20px,6vw,25px);margin:35px 0 52px}
+  .digital-projects{padding-top:72px;padding-bottom:78px}
+  .digital-head{grid-template-columns:1fr;gap:18px;margin:46px 0 26px}
+  .digital-head h2{font-size:clamp(2.8rem,13vw,4.4rem)}
+  .digital-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .digital-card{min-height:250px;padding:13px}
+  .digital-card h3{font-size:19px}
+  .digital-card p{font-size:10px}
+  .project-status{font-size:6px;line-height:1.5}
+  .radio-gallery{grid-template-columns:1fr;gap:10px}
+  .radio-gallery figure:not(:first-child){display:block}
+  .radio-gallery img{height:auto;aspect-ratio:1.5;object-fit:cover}
+}
+@media(max-width:390px){
+  .digital-grid{grid-template-columns:1fr}
+  .digital-card{min-height:0}
+  .avatar-sticker{width:112px;right:5vw;bottom:18%;max-height:27svh}
+  .hero .thesis{max-width:calc(100% - 82px)}
+}
+@media(prefers-reduced-motion:reduce){.avatar-sticker{transform:none}.digital-card,.radio-gallery img{transition:none}}
