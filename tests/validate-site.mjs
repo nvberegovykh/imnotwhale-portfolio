@@ -25,17 +25,17 @@ for (const reference of localReferences) {
   assert.ok(existsSync(resolve(root, path)), `Missing local asset: ${reference}`);
 }
 
-const images = [...html.matchAll(/<img\\b([^>]*)>/gi)];
+const images = [...html.matchAll(/<img\b([^>]*)>/gi)];
 for (const [, attributes] of images) {
-  assert.match(attributes, /\\balt=["'][^"']*["']/i, 'Every image must have an alt attribute');
+  assert.match(attributes, /\balt=["'][^"']*["']/i, 'Every image must have an alt attribute');
 }
-for (const [, attributes] of html.matchAll(/<a\\b([^>]*)>/gi)) {
-  if (/\\btarget=["']_blank["']/i.test(attributes)) {
-    assert.match(attributes, /\\brel=["'][^"']*(?:noopener|noreferrer)[^"']*["']/i, 'New-tab links must use noopener or noreferrer');
+for (const [, attributes] of html.matchAll(/<a\b([^>]*)>/gi)) {
+  if (/\btarget=["']_blank["']/i.test(attributes)) {
+    assert.match(attributes, /\brel=["'][^"']*(?:noopener|noreferrer)[^"']*["']/i, 'New-tab links must use noopener or noreferrer');
   }
 }
 
-const deviceKeys = [...js.slice(js.indexOf('const deviceCopy={'), js.indexOf('const range=')).matchAll(/(?:^|\\n)\\s*(\\w+):\\[/g)].map((match) => match[1]);
+const deviceKeys = [...js.slice(js.indexOf('const deviceCopy={'), js.indexOf('const range=')).matchAll(/(?:^|\n)\s*(\w+):\[/g)].map((match) => match[1]);
 for (const [, device] of html.matchAll(/data-device=["']([^"']+)["']/g)) {
   assert.ok(deviceKeys.includes(device), `Missing device mock data: ${device}`);
 }
