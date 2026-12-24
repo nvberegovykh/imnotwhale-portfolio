@@ -32,6 +32,8 @@ try {
   assert.equal(await page.locator('h1').count(), 1, 'Desktop: one primary heading');
   assert.equal(await page.locator('#radio-club').count(), 1, 'Radio Club section exists');
   assert.equal(await page.locator('#research-title').count(), 1, 'Research index exists');
+  assert.equal(await page.locator('.digital-card').count(), 16, 'Digital project index has sixteen entries');
+  assert.equal(await page.locator('.digital-card a[href="https://github.com/nvberegovykh/nyc-bike-parking"]').count(), 1, 'NYC Bike Parking source is linked');
   const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(desktopOverflow <= 1, `Desktop horizontal overflow: ${desktopOverflow}px`);
   await page.screenshot({ path: 'artifacts/desktop.png', fullPage: true });
@@ -79,6 +81,11 @@ try {
 
   const narrow = await browser.newPage({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await narrow.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+  const narrowAvatar = await narrow.locator('.avatar-sticker').boundingBox();
+  const narrowHero = await narrow.locator('.hero').boundingBox();
+  assert.ok(narrowAvatar && narrowHero && narrowAvatar.y >= narrowHero.y - 1 && narrowAvatar.y + narrowAvatar.height <= narrowHero.y + narrowHero.height + 1, 'Avatar remains inside hero bounds at 360px');
+  const narrowGallery = await narrow.locator('.radio-gallery figure').evaluateAll(figures => figures.every(el => getComputedStyle(el).display !== 'none'));
+  assert.ok(narrowGallery, 'All Radio Club images remain visible at 360px');
   const narrowOverflow = await narrow.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(narrowOverflow <= 1, `Narrow mobile horizontal overflow: ${narrowOverflow}px`);
   const tablet = await browser.newPage({ viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1 });
