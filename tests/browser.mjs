@@ -69,10 +69,10 @@ try {
   const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(mobileOverflow <= 1, `Mobile horizontal overflow: ${mobileOverflow}px`);
   const galleryVisibility = await mobile.locator('.radio-gallery figure').evaluateAll(figures => figures.map(el => getComputedStyle(el).display !== 'none'));
-  assert.equal(galleryVisibility.length, 3, 'All three Radio Club reference images are present');
+  assert.equal(galleryVisibility.length, 4, 'All four Radio Club reference images are present');
   assert.ok(galleryVisibility.every(Boolean), 'All Radio Club images remain visible on mobile');
   const galleryLoads = await mobile.locator('.radio-gallery img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0));
-  assert.ok(galleryLoads, 'All Radio Club reference images load');
+  assert.ok(galleryLoads, 'All four Radio Club reference images load');
   const playerBox = await mobile.locator('.player').boundingBox();
   assert.ok(playerBox && playerBox.x >= -1 && playerBox.x + playerBox.width <= 391, 'Mobile listening player fits the viewport');
   await mobile.screenshot({ path: 'artifacts/mobile.png', fullPage: true });
@@ -87,7 +87,7 @@ try {
   assert.ok(tabletOverflow <= 1, `Tablet horizontal overflow: ${tabletOverflow}px`);
 
   assert.deepEqual(errors, [], 'No uncaught browser JavaScript errors');
-  console.log('Browser QA passed: desktop, tablet, mobile, avatar bounds, Radio Club gallery, navigation, dialogs, calculator, and player.');
+  console.log('Browser QA passed: desktop, tablet, mobile, avatar bounds, four-image Radio Club gallery, navigation, dialogs, calculator, and player.');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
