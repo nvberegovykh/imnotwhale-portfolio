@@ -69,6 +69,12 @@ assert.match(html, /id="digital-projects"/, 'Digital projects section must exist
 assert.match(css, /radio-gallery figure:not\(:first-child\)\{display:block\}/, 'All Radio Club images must remain visible');
 assert.match(css, /avatar-sticker\{position:absolute;z-index:2/, 'Avatar must be positioned independently of hero copy');
 
+for (const [, attributes, contents] of html.matchAll(/<button class="archive-image"([^>]*)>([\\s\\S]*?)<\\/button>/g)) {
+  const full = attributes.match(/data-full="([^"]+)"/)?.[1];
+  const image = contents.match(/<img[^>]+src="([^"]+)"/)?.[1];
+  assert.ok(full && image && full === image, 'Archive lightbox source must match its thumbnail image');
+}
+
 const archiveGroups = [...html.matchAll(/data-archive-group="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(archiveGroups.length, 26, 'The public image archive should contain 26 source images');
 const archiveFilters = [...html.matchAll(/data-archive-filter="([^"]+)"/g)].map((match) => match[1]);
