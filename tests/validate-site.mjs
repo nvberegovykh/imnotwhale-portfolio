@@ -97,3 +97,7 @@ assert.ok(ideaBlock.includes('atlantist'), 'Atlantiist idea should link to its r
 assert.ok(ideaBlock.includes('Wal.K'), 'Wal.K idea should link to its repository');
 assert.ok(html.includes('https://www.instagram.com/nvberegovykh/embed'), 'Personal Instagram embed should be present');
 assert.ok(html.includes('https://www.instagram.com/liber_creative/embed'), 'LIBER Instagram embed should be present');
+
+assert.match(css, /\.topbar\{[\s\S]*?position:fixed!important/, 'Top navigation must stay visible while scrolling');
+assert.match(css, /\.hero-image\{[\s\S]*?background-size:contain!important/, 'Hero background must preserve the complete image');
+assert.match(css, /\.avatar-sticker\{[\s\S]*?object-fit:contain!important/, 'Hero portrait must remain fully contained');
