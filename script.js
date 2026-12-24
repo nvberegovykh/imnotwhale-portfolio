@@ -1,10 +1,28 @@
 const menuButton=document.querySelector('.menu-button');
 const nav=document.querySelector('.nav-links');
-menuButton?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.querySelector('span').textContent=open?'−':'＋'});
-nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');if(menuButton)menuButton.querySelector('span').textContent='＋'}));
+function closeNavigation(){
+  nav?.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded','false');
+  if(menuButton){
+    menuButton.setAttribute('aria-label','Open navigation');
+    const symbol=menuButton.querySelector('span');
+    if(symbol)symbol.textContent='＋';
+  }
+}
+if(menuButton&&nav){
+  menuButton.addEventListener('click',()=>{
+    const open=nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    const symbol=menuButton.querySelector('span');
+    if(symbol)symbol.textContent=open?'−':'＋';
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNavigation));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavigation()});
+}
 const revealItems=document.querySelectorAll('.reveal');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});revealItems.forEach(el=>observer.observe(el));}else revealItems.forEach(el=>el.classList.add('visible'));
-document.querySelector('#year').textContent=new Date().getFullYear();
+const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
 const projectData={
  sochi:{kicker:'ARCHITECTURE / SOCHI',title:'Twelve villas on one slope',copy:'The portfolio describes a small mountain village shaped as a coordinated group of twelve homes. The work considered placement, paths, terraces, privacy, and the relation between individual houses and shared terrain.',note:'Source: artist-owned ArchPortfolio.pdf, pages 6–7. Team project; exact role, awards, and attribution to collaborators should be confirmed before a client-facing case study.'},
  barnhouse:{kicker:'RESIDENTIAL / 2022',title:'Barnhouse',copy:'A compact residential study designed on a short schedule and low budget. The portfolio frames this as an exercise in reducing waste and finding a clear plan within practical constraints.',note:'Source: artist-owned ArchPortfolio.pdf, page 8. Area, construction status, and project authorship should be checked before external claims.'},
