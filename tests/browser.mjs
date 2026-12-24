@@ -102,11 +102,18 @@ try {
       const offenders = [...document.querySelectorAll('body *')].map(el => {
         const rect = el.getBoundingClientRect();
         const style = getComputedStyle(el);
-        return { tag: el.tagName.toLowerCase(), id: el.id || '', className: typeof el.className === 'string' ? el.className.split(' ').slice(0,2).join('.') : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), position: style.position };
-      }).filter(item => item.width && (item.left < -1 || item.right > innerWidth + 1) && item.position !== 'fixed');
+        let ancestor = el.parentElement, clipped = false;
+        while (ancestor && ancestor !== document.body) {
+          const overflow = getComputedStyle(ancestor).overflowX;
+          if (['hidden','clip','auto','scroll'].includes(overflow)) { clipped = true; break; }
+          ancestor = ancestor.parentElement;
+        }
+        return { tag: el.tagName.toLowerCase(), id: el.id || '', className: typeof el.className === 'string' ? el.className.split(' ').slice(0,2).join('.') : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), position: style.position, clipped };
+      }).filter(item => item.width && (item.left < -1 || item.right > innerWidth + 1) && item.position !== 'fixed' && !item.clipped);
       return { scrollWidth: document.documentElement.scrollWidth, clientWidth: innerWidth, offenders: offenders.slice(0,12) };
     });
     assert.ok(diagnostics.scrollWidth <= width + 1, `Horizontal overflow at ${width}px: ${JSON.stringify(diagnostics)}`);
+    assert.equal(diagnostics.offenders.length, 0, `Visible elements exceed viewport at ${width}px: ${JSON.stringify(diagnostics.offenders)}`);
     if (width <= 1020) assert.equal(await probe.locator('.menu-button').isVisible(), true, `Compact navigation is visible at ${width}px`);
     if (width > 1020) assert.equal(await probe.locator('.nav-links').isVisible(), true, `Full navigation is visible at ${width}px`);
     await probe.close();
