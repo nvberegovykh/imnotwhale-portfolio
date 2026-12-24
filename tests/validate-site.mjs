@@ -57,6 +57,13 @@ for (const project of projectButtons) {
   assert.ok(projectKeys.includes(project), `Missing project detail entry: ${project}`);
 }
 
+const researchCards = [...html.matchAll(/<article class="research-card">/g)].length;
+assert.equal(researchCards, 14, 'Research index should preserve the fourteen documented workstreams');
+assert.match(html, /github\.com\/nvberegovykh\/research-liber/, 'Research.LIBER must point to its own repository');
+assert.match(html, /Persistent Spacetime/, 'Persistent Spacetime research entry must be present');
+assert.equal([...html.matchAll(/class="radio-gallery"[\s\S]*?<figure>/g)].length, 1, 'Radio Club gallery must exist');
+assert.equal([...html.matchAll(/assets\/projects\/radio-[^"']+\.(?:jpg|png)/g)].length, 3, 'Radio Club must retain three atmosphere references');
+
 const archiveGroups = [...html.matchAll(/data-archive-group="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(archiveGroups.length, 26, 'The public image archive should contain 26 source images');
 const archiveFilters = [...html.matchAll(/data-archive-filter="([^"]+)"/g)].map((match) => match[1]);
