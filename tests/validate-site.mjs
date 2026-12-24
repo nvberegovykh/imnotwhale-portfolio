@@ -29,6 +29,11 @@ assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?\.wall-track\{animation:
 assert.match(js, /if\(!d\|\|!dialog/, 'Project dialog interaction must guard missing dialog markup');
 assert.match(js, /if\(!archiveDialog\|\|!archiveImage\|\|!archiveCaption/, 'Image viewer interaction must guard missing dialog markup');
 
+for (const [, attributes, contents] of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+  const label = contents.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.ok(label || /\baria-label=["'][^"']+["']/i.test(attributes), 'Every button must have an accessible name');
+}
+
 const images = [...html.matchAll(/<img\b([^>]*)>/gi)];
 for (const [, attributes] of images) {
   assert.match(attributes, /\balt=["'][^"']*["']/i, 'Every image must have an alt attribute');
