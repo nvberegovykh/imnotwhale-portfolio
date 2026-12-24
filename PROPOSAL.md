@@ -10,7 +10,7 @@ Luxor Lounge sculpture and consulting work is presented from Nikita’s own acco
 
 ## LIBER Creative products and service idea
 
-LIBER’s public code and deployments include the four apps on the LIBER public gallery and eleven apps under `docs/liber-apps/apps`: REVEX Companion / WallT, Advanced Calculator, Downloads Manager, File Converter, Gallery Control, Media Enhancer, Project Manager, Project Tracker, Secure Chat, and Specifications. The site links to each deployed interface and its source folder. Some screens need project or account context to use.
+LIBER’s public code and deployments include the four apps on the LIBER public gallery and eleven apps under `docs/liber-apps/apps`: REVEX Companion / WallT, Advanced Calculator, Downloads Manager, File Converter, Gallery Control, Media Enhancer, Project Manager, Project Tracker, Secure Chat, and Specifications. The site links to each deployed interface and its source folder. Some screens need project or account context to use. Research.LIBER is also documented as an in-development instrument for traceable research programmes; there is no public demo in this portfolio.
 
 LIBER work may use Google Cloud Platform, OpenAI APIs, Autodesk Platform Services, open-source components, and paid services. The site presents a local-network LIBER OS installation concept, with device mockups and service paths. Its planning price model reserves 30% of monthly subscription revenue for a shared GCP + LIBER operating pool. This is a planning rule; workload costs, paid licenses, and human support require pilot measurement.
 

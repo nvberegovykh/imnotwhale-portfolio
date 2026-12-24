@@ -7,7 +7,7 @@ Responsive artist archive, LIBER Creative product showcase, and Radio Club conce
 - Scroll diary, chapter progress, reduced-motion support, responsive navigation, and animated Wall T image wall.
 - Project notes and a 26-image archive extracted from Nikita’s 14-page architecture portfolio, filterable by project and expandable in a lightbox.
 - LIBER OS service mockup with studio, venue, and workshop modes; live public app previews; and a 30% shared GCP + LIBER pool calculator.
-- Eleven additional LIBER app paths sourced from the public LIBER-Creative repository: REVEX Companion / WallT, Project Manager, Project Tracker, Gallery Control, Media Enhancer, File Converter, Downloads Manager, Secure Chat, Specifications, and Advanced Calculator. Each has preview, deployed URL, and source links.
+- Eleven deployed LIBER app paths sourced from the public LIBER-Creative repository: REVEX Companion / WallT, Project Manager, Project Tracker, Gallery Control, Media Enhancer, File Converter, Downloads Manager, Secure Chat, Specifications, and Advanced Calculator. Each has preview, deployed URL, and source links.
 - Radio Club has three supplied atmosphere images, artist/community formats, people links, pilot checklist, and first-night run of show.
 - Release navigator links to the original SoundCloud and store pages; it does not auto-play recordings.
 
