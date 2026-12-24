@@ -25,6 +25,10 @@ for (const reference of localReferences) {
   assert.ok(existsSync(resolve(root, path)), `Missing local asset: ${reference}`);
 }
 
+assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?\.wall-track\{animation:none\}/, 'Animated wall must respect reduced-motion preferences');
+assert.match(js, /if\(!d\|\|!dialog/, 'Project dialog interaction must guard missing dialog markup');
+assert.match(js, /if\(!archiveDialog\|\|!archiveImage\|\|!archiveCaption/, 'Image viewer interaction must guard missing dialog markup');
+
 const images = [...html.matchAll(/<img\b([^>]*)>/gi)];
 for (const [, attributes] of images) {
   assert.match(attributes, /\balt=["'][^"']*["']/i, 'Every image must have an alt attribute');
