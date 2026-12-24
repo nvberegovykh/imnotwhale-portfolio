@@ -77,6 +77,9 @@ for (const [, attributes, contents] of html.matchAll(/<button class="archive-ima
 
 const archiveGroups = [...html.matchAll(/data-archive-group="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(archiveGroups.length, 26, 'The public image archive should contain 26 source images');
+assert.match(html, /BEST INTERIOR FESTIVAL · EVENT/, 'Festival image must have its own accurate label');
+assert.match(html, /KOLOMNA · MATERIAL \/ DETAIL 01/, 'Archive fragments must use distinct descriptive labels');
+assert.match(css, /archive-image img\{display:block;width:100%;height:clamp\(112px,11vw,156px\);object-fit:contain/, 'Archive cards must use compact contained thumbnails rather than oversized cropped images');
 const archiveFilters = [...html.matchAll(/data-archive-filter="([^"]+)"/g)].map((match) => match[1]);
 for (const group of new Set(archiveGroups)) {
   assert.ok(archiveFilters.includes(group), `Missing archive filter for group: ${group}`);
