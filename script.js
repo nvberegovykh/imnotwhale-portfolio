@@ -43,9 +43,9 @@ function setActiveSection(index){
   activeSection=index;
   trackedSections.forEach((item,i)=>item.element.classList.toggle('is-current',i===index));
   railLinks.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
-  const number=String(index).padStart(2,'0');
+  const number=String(index+1).padStart(2,'0');
   if(current)current.textContent=number;
-  if(sectionNow)sectionNow.textContent=number+' / '+String(trackedSections.length-1).padStart(2,'0')+' · '+trackedSections[index].label;
+  if(sectionNow)sectionNow.textContent=number+' / '+String(trackedSections.length).padStart(2,'0')+' · '+trackedSections[index].label;
 }
 function updatePageProgress(){
   const max=document.documentElement.scrollHeight-innerHeight;
