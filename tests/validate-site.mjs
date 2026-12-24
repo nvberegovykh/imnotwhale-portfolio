@@ -92,8 +92,8 @@ for (const requiredId of ['year', 'projectGrid', 'queuePanel', 'appFrame', 'imag
 console.log('Portfolio QA passed: unique IDs, internal links, local assets, project details, and image archive.');
 
 const ideaBlock = html.slice(html.indexOf('class="idea-links"'), html.indexOf('</div>', html.indexOf('class="idea-links"')) + 6);
-assert.match(ideaBlock, /research-liber/, 'Research ideas should link to the research archive');
-assert.match(ideaBlock, /atlantist/, 'Atlantiist idea should link to its repository');
-assert.match(ideaBlock, /Wal\\.K/, 'Wal.K idea should link to its repository');
-assert.match(html, /instagram\\.com\\/nvberegovykh\\/embed/, 'Personal Instagram embed should be present');
-assert.match(html, /instagram\\.com\\/liber_creative\\/embed/, 'LIBER Instagram embed should be present');
+assert.ok(ideaBlock.includes('research-liber'), 'Research ideas should link to the research archive');
+assert.ok(ideaBlock.includes('atlantist'), 'Atlantiist idea should link to its repository');
+assert.ok(ideaBlock.includes('Wal.K'), 'Wal.K idea should link to its repository');
+assert.ok(html.includes('https://www.instagram.com/nvberegovykh/embed'), 'Personal Instagram embed should be present');
+assert.ok(html.includes('https://www.instagram.com/liber_creative/embed'), 'LIBER Instagram embed should be present');
