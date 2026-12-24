@@ -35,7 +35,7 @@ for (const [, attributes] of html.matchAll(/<a\b([^>]*)>/gi)) {
   }
 }
 
-const deviceKeys = [...js.slice(js.indexOf('const deviceCopy={'), js.indexOf('const range=')).matchAll(/(?:^|\n)\s*(\w+):\[/g)].map((match) => match[1]);
+const deviceKeys = [...js.slice(js.indexOf('const deviceCopy={'), js.indexOf('const range=')).matchAll(/(\w+):\[/g)].map((match) => match[1]);
 for (const [, device] of html.matchAll(/data-device=["']([^"']+)["']/g)) {
   assert.ok(deviceKeys.includes(device), `Missing device mock data: ${device}`);
 }
