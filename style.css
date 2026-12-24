@@ -1300,3 +1300,30 @@ img,svg,video,iframe{
   #hero{min-height:820px!important}
   #hero img.avatar-sticker{width:145px!important;right:4vw!important}
 }
+
+/* Hero artwork: preserve the full image bounds; do not crop with cover. */
+#hero{overflow:visible!important;min-height:clamp(760px,100svh,1040px)!important}
+#hero .hero-image{
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-color:#111110!important;
+  opacity:1!important;
+}
+#hero img.avatar-sticker{
+  width:clamp(150px,19vw,250px)!important;
+  height:auto!important;
+  max-width:calc(100vw - 40px)!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  right:clamp(24px,5vw,72px)!important;
+  bottom:clamp(36px,5vh,70px)!important;
+  clip-path:none!important;
+  overflow:visible!important;
+}
+@media(max-width:760px){
+  #hero{min-height:900px!important;overflow:visible!important}
+  #hero .hero-image{background-size:contain!important;background-position:center 45%!important}
+  #hero img.avatar-sticker{width:clamp(130px,34vw,185px)!important;right:4vw!important;bottom:32px!important}
+}
