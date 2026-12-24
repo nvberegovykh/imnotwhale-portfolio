@@ -1229,3 +1229,74 @@ img,svg,video,iframe{
     bottom:78px!important;
   }
 }
+
+
+/* AUTHORITATIVE HERO LAYOUT — overrides legacy duplicate rules above. */
+#hero{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:min(960px,100svh)!important;
+  padding:clamp(150px,18vh,190px) 11vw clamp(145px,16vh,175px)!important;
+  overflow:hidden!important;
+  background:#111110!important;
+}
+#hero .hero-image{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  background:
+    linear-gradient(90deg,rgba(17,17,16,.18),rgba(17,17,16,.04)),
+    url('./assets/night-collage.png') center center / cover no-repeat!important;
+  opacity:.74!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+#hero::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(17,17,16,.42),rgba(17,17,16,.06) 85%),linear-gradient(0deg,rgba(17,17,16,.55),transparent 40%)!important;
+}
+#hero .hero-content{position:relative!important;z-index:3!important;width:100%!important;max-width:900px!important}
+#hero .side-index,#hero .hero-stamp{z-index:3!important}
+#hero img.avatar-sticker{
+  display:block!important;
+  position:absolute!important;
+  z-index:4!important;
+  top:auto!important;
+  left:auto!important;
+  right:clamp(28px,7vw,100px)!important;
+  bottom:clamp(90px,11vh,130px)!important;
+  width:clamp(180px,22vw,290px)!important;
+  height:auto!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  clip-path:none!important;
+  overflow:visible!important;
+  transform:none!important;
+  opacity:1!important;
+}
+@media(max-width:760px){
+  #hero{min-height:860px!important;padding:126px 7vw 170px!important}
+  #hero .hero-image{background-position:center center!important;background-size:cover!important}
+  #hero img.avatar-sticker{
+    width:clamp(150px,38vw,205px)!important;
+    right:5vw!important;
+    bottom:78px!important;
+  }
+}
+@media(max-width:390px){
+  #hero{min-height:820px!important}
+  #hero img.avatar-sticker{width:145px!important;right:4vw!important}
+}
