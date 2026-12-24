@@ -34,6 +34,17 @@ try {
   assert.equal(await page.locator('#research-title').count(), 1, 'Research index exists');
   assert.equal(await page.locator('.digital-card').count(), 16, 'Digital project index has sixteen entries');
   assert.equal(await page.locator('.digital-card a[href="https://github.com/nvberegovykh/nyc-bike-parking"]').count(), 1, 'NYC Bike Parking source is linked');
+  const hiddenReveals = await page.locator('.reveal').evaluateAll(items => items.filter(el => {
+    const style = getComputedStyle(el);
+    return style.opacity === '0' || style.visibility === 'hidden';
+  }).length);
+  assert.equal(hiddenReveals, 0, 'All editorial content remains visible without scroll-triggered reveal state');
+  const navStatusOverlap = await page.evaluate(() => {
+    const nav = document.querySelector('.nav-links').getBoundingClientRect();
+    const status = document.querySelector('.section-status').getBoundingClientRect();
+    return nav.left < status.right && nav.right > status.left && nav.top < status.bottom && nav.bottom > status.top;
+  });
+  assert.equal(navStatusOverlap, false, 'Section status must not overlap desktop navigation');
   const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(desktopOverflow <= 1, `Desktop horizontal overflow: ${desktopOverflow}px`);
   await page.screenshot({ path: 'artifacts/desktop.png', fullPage: true });
